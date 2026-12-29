@@ -1,0 +1,44 @@
+{
+  "name": "@verifyproceed/mcp",
+  "version": "0.1.0",
+  "mcpName": "io.github.verifyproceed/verifyproceed",
+  "description": "MCP server for VerifyProceed: check stablecoin pegs, pool liquidity, rug-pull signals and RPC health before an AI agent executes an on-chain action. Returns proceed, wait or block. Fails closed.",
+  "type": "module",
+  "bin": {
+    "verifyproceed-mcp": "src/index.js"
+  },
+  "main": "src/server.js",
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "ai-agents",
+    "defi",
+    "pre-execution",
+    "safety",
+    "x402",
+    "base",
+    "trading"
+  ],
+  "homepage": "https://verifyproceed.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/verifyproceed/verifyproceed-mcp.git"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^3.25.76"
+  }
+}
