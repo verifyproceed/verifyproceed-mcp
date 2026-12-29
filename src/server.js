@@ -35,7 +35,8 @@ export function createServer(client = new VerifyProceedClient({
       'Run right before an agent executes a swap, bridge, approval, transfer, mint, stake, liquidity change or contract call. ' +
       'VerifyProceed picks the checks for the action (stablecoin peg, pool liquidity and age, rug-pull signals, RPC freshness, ' +
       'approval size, contract verification) and returns proceed, wait or block with evidence. Fails closed: errors return block. ' +
-      'Pass pair_address for swaps and liquidity changes, spender and approval_amount for approvals, contract_address for mint, stake or contract_call.',
+      'Pass pair_address for swaps and liquidity changes, bridge_status_url for bridges, tx_hash for transfers, spender and approval_amount ' +
+      'for approvals, contract_address for mint, stake or contract_call. Each extra field adds checks; get_coverage lists them.',
     inputSchema: {
       action: z.enum(ACTIONS).describe('The action about to be executed.'),
       chain,
@@ -45,6 +46,9 @@ export function createServer(client = new VerifyProceedClient({
       spender: address.optional().describe('Spender being approved (approve).'),
       approval_amount: z.string().optional().describe('Approval amount in token base units, or "unlimited" (approve).'),
       stablecoin_asset_id: z.string().optional().describe('CoinGecko id of the stablecoin involved; default usd-coin.'),
+      tx_hash: z.string().regex(/^0x[0-9a-fA-F]{64}$/).optional().describe('A prior transaction to confirm succeeded (transfer).'),
+      bridge_status_url: z.string().url().optional().describe('Bridge status page to check for incidents (bridge).'),
+      rpc_url: z.string().url().optional().describe('RPC endpoint, needed for network health on chains without a default RPC.'),
       known_safe_addresses: z.array(address).optional().describe('Addresses the user already trusts.'),
     },
     annotations: { title: 'Guard an action', ...readOnly },
