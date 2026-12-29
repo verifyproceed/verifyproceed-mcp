@@ -72,7 +72,7 @@ Each tool call that uses the API is one call against your key. Without a key, ag
 
 ```sh
 npm install
-npm test     # 9 tests, no network
+npm test     # 10 tests, no network
 ```
 
 ## License
