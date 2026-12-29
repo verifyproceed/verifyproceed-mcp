@@ -1,5 +1,7 @@
 # VerifyProceed MCP server
 
+[![verifyproceed/verifyproceed-mcp MCP server](https://glama.ai/mcp/servers/verifyproceed/verifyproceed-mcp/badges/score.svg)](https://glama.ai/mcp/servers/verifyproceed/verifyproceed-mcp)
+
 Let your AI agent check the world before it moves money on-chain.
 
 Right before a swap, bridge, approval or transfer, the agent calls `guard_action`. [VerifyProceed](https://verifyproceed.com) checks stablecoin pegs, pool liquidity and age, rug-pull signals and RPC freshness, and answers **proceed**, **wait** or **block** with evidence. Anything other than proceed, including a timeout or an error, means don't execute.
@@ -43,6 +45,12 @@ claude mcp add verifyproceed --env VERIFYPROCEED_API_KEY=vp_your_key -- npx -y @
 ```
 
 Requires Node.js 18 or newer.
+
+## Try it on Glama
+
+The server is listed on [Glama](https://glama.ai/mcp/servers/verifyproceed/verifyproceed-mcp). There you can browse its tools, check its quality score, and test it online with the [MCP Inspector](https://glama.ai/mcp/inspector) before installing.
+
+Also listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=verifyproceed) as `io.github.verifyproceed/verifyproceed`.
 
 ## How an agent should use it
 
