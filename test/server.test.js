@@ -46,6 +46,15 @@ test('guard_action posts to /v1/acp/guard with the key and returns proceed', asy
   assert.match(r.content[0].text, /^PROCEED/);
 });
 
+test('guard_action forwards bridge and transfer fields', async () => {
+  const f = fakeFetch(() => verdict('proceed'));
+  const client = await connect({ fetchImpl: f });
+  const tx = '0x' + '1'.repeat(64);
+  await client.callTool({ name: 'guard_action', arguments: { action: 'bridge', bridge_status_url: 'https://status.example.com', tx_hash: tx } });
+  assert.equal(f.calls[0].body.bridge_status_url, 'https://status.example.com');
+  assert.equal(f.calls[0].body.tx_hash, tx);
+});
+
 test('block and wait verdicts say do not execute', async () => {
   for (const v of ['block', 'wait']) {
     const client = await connect({ fetchImpl: fakeFetch(() => verdict(v, { failure_modes: ['stablecoin_depeg'] })) });
